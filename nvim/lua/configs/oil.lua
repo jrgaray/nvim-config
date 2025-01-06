@@ -1,7 +1,11 @@
 local oil = require("oil")
 oil.setup({
 	keymaps = {
-		["t"] = "actions.select_tab",
+		["t"] = function()
+			require("oil").select({ tab = true }, function()
+				require("oil.actions").cd.callback()
+			end)
+		end,
 		["<C-t>"] = '<Cmd>execute v:count . "ToggleTerm"<CR>',
 		["<CR>"] = function()
 			require("oil").select()
