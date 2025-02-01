@@ -12,8 +12,14 @@ local function map(mode, lhs, rhs, opts)
 end
 
 local function ripgrep()
-	require("oil.actions").cd.callback()
 	require("fzf-lua").grep_visual()
+end
+
+local function files()
+	require("fzf-lua").files()
+end
+local function cd()
+	require("oil.actions").cd.callback()
 end
 
 opt.termguicolors = true
@@ -22,6 +28,7 @@ opt.tabstop = 2
 opt.shiftwidth = 2
 opt.expandtab = true
 opt.foldmethod = "expr"
+opt.exrc = true
 opt.foldexpr = "nvim_treesitter#foldexpr()"
 opt.completeopt = "menu,menuone,noselect"
 opt.updatetime = 100
@@ -29,6 +36,8 @@ g.loaded_netrw = 1
 g.loaded_netrwPlugin = 1
 
 cmd("set nofoldenable")
+cmd("set clipboard+=unnamedplus")
+cmd("set number")
 cmd([[ set grepprg=rg\ --vimgrep ]])
 cmd("colorscheme tokyonight-night")
 cmd("set noswapfile")
@@ -45,7 +54,9 @@ end
 -- Ripgrep to search files
 -- cmd 'autocmd BufEnter * silent! lcd %:p:h'
 -- map('n', '<C-f>', ':lcd %:p:h :Rg<Enter>')
-map("n", "<C-f>", "", { noremap = true, callback = ripgrep })
+map("n", "<space>fr", "", { noremap = true, callback = ripgrep })
+map("n", "<space>ff", "", { noremap = true, callback = files })
+map("n", "<space>cd", "", { noremap = true, callback = cd })
 map("n", "j", "gj")
 map("n", "k", "gk")
 map("n", "<Leader>ca", ":w <bar> %bd <bar> e# <CR>")

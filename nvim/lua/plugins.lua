@@ -13,7 +13,7 @@ vim.opt.rtp:prepend(lazypath)
 
 local plugins = {
 	"mhartington/formatter.nvim",
-	"folke/neodev.nvim",
+	{ "folke/neodev.nvim", config = true },
 	"famiu/bufdelete.nvim",
 	"hiphish/rainbow-delimiters.nvim",
 	"norcalli/nvim-colorizer.lua",
@@ -39,11 +39,11 @@ local plugins = {
 	"tpope/vim-commentary",
 	"nvim-lualine/lualine.nvim",
 	"akinsho/toggleterm.nvim",
+	{ "junegunn/fzf", build = "./install --bin" },
 	"junegunn/fzf.vim",
 	"vijaymarupudi/nvim-fzf",
 	"ibhagwan/fzf-lua",
 	{
-
 		"nvim-treesitter/nvim-treesitter",
 		cmd = "TSUpdate",
 	},
@@ -70,6 +70,20 @@ local plugins = {
 	"nvim-lua/plenary.nvim",
 	"kyazdani42/nvim-web-devicons",
 	"pmizio/typescript-tools.nvim",
+	{
+		"sourcegraph/sg.nvim",
+		dependencies = {
+			"nvim-lua/plenary.nvim", --[[ "nvim-telescope/telescope.nvim ]]
+		},
+		config = true,
+		-- If you have a recent version of lazy.nvim, you don't need to add this!
+		build = "nvim -l build/init.lua",
+	},
+	{
+		"ThePrimeagen/harpoon",
+		branch = "harpoon2",
+		dependencies = { "nvim-lua/plenary.nvim" },
+	},
 }
 
 require("lazy").setup(plugins)

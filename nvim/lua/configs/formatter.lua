@@ -29,6 +29,9 @@ require("formatter").setup({
 		json = {
 			require("formatter.filetypes.json").prettierd,
 		},
+		latex = {
+			require("formatter.filetypes.json").latexindent,
+		},
 		lua = {
 			require("formatter.filetypes.lua").stylua,
 		},
@@ -39,7 +42,7 @@ require("formatter").setup({
 			require("formatter.filetypes.css").prettierd,
 		},
 		svelte = {
-			require("formatter.filetypes.typescript").prettierd,
+			require("formatter.filetypes.svelte").prettier,
 		},
 		typescript = {
 			require("formatter.filetypes.typescript").prettierd,
