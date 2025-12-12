@@ -1,6 +1,7 @@
-local lsp = require("lspconfig")
 local vim_d = vim.diagnostic
 local capabilities = require("cmp_nvim_lsp").default_capabilities()
+
+require("neoconf").setup()
 
 local lsps = {
 	"graphql",
@@ -15,6 +16,9 @@ local lsps = {
 	"gopls",
 	"svelte",
 }
+
+vim.lsp.enable(lsps)
+
 local opts = { noremap = true, silent = true }
 vim.keymap.set("n", "<space>e", vim_d.open_float, opts)
 vim.keymap.set("n", "[d", vim_d.goto_prev, opts)
@@ -51,11 +55,9 @@ local on_attach = function(client, bufnr)
 	end, bufopts)
 end
 
-for _, value in ipairs(lsps) do
-	if value == "lua_ls" then
-		lsp[value].setup({
-			on_attach = on_attach,
-			capabilities = capabilities,
+for _, lsp in ipairs(lsps) do
+	if lsp == "lua_ls" then
+		vim.lsp.config(lsp, {
 			settings = {
 				Lua = {
 					diagnostics = {
@@ -66,9 +68,11 @@ for _, value in ipairs(lsps) do
 					},
 				},
 			},
+			on_attach = on_attach,
+			capabilities = capabilities,
 		})
 	else
-		lsp[value].setup({
+		vim.lsp.config(lsp, {
 			on_attach = on_attach,
 			capabilities = capabilities,
 		})
